@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171918"><title>FATIH BUSINESS — Administration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="login-screen" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">FB</div><p class="eyebrow">FATIH BUSINESS</p>
+      <h1>Administration</h1><p class="muted" data-i18n="loginIntro">Votre espace de gestion centralisé.</p>
+      <form id="login-form"><label for="email" data-i18n="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required placeholder="admin@exemple.com"><label for="password" data-i18n="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><button class="primary full" type="submit" data-i18n="signIn">Se connecter</button><button class="text-button recovery-link" id="forgot-password" type="button" data-i18n="forgotPassword">Mot de passe oublié ?</button><p id="login-error" class="error" role="alert"></p></form>
+      <form id="recovery-form" class="hidden"><h2 data-i18n="choosePassword">Créer un nouveau mot de passe</h2><p class="muted" data-i18n="recoveryIntro">Choisissez un nouveau mot de passe pour votre compte administrateur.</p><label for="new-password" data-i18n="newPassword">Nouveau mot de passe</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required><label for="confirm-password" data-i18n="confirmPassword">Confirmer le mot de passe</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required><button class="primary full" type="submit" data-i18n="savePassword">Enregistrer le mot de passe</button><p id="recovery-error" class="error" role="alert"></p></form>
+      <div class="login-foot"><span>FATIH BUSINESS</span><button id="login-lang" class="text-button">EN</button></div>
+    </section>
+  </div>
+  <div id="app-shell" class="shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark small">FB</div><div><strong>FATIH BUSINESS</strong><small>ADMINISTRATION</small></div></div>
+      <div class="side-label" data-i18n="workspace">ESPACE DE TRAVAIL</div>
+      <nav id="main-nav">
+        <button class="nav-item active" data-page="overview"><span>◫</span><b data-i18n="overview">Vue d'ensemble</b></button>
+        <button class="nav-item" data-page="members"><span>♙</span><b data-i18n="members">Cartes membres</b></button>
+        <button class="nav-item" data-page="sections"><span>▦</span><b data-i18n="sections">Sections business</b></button>
+        <button class="nav-item" data-page="colleagues"><span>♧</span><b data-i18n="colleagues">Collaborateurs directs</b></button>
+        <button class="nav-item" data-page="translations"><span>文</span><b data-i18n="translations">Traductions</b></button>
+        <button class="nav-item" data-page="media"><span>▧</span><b data-i18n="media">Médiathèque</b></button>
+        <div class="side-label lower" data-i18n="publication">PUBLICATION</div>
+        <button class="nav-item" data-page="publishing"><span>↗</span><b data-i18n="publishing">Centre de publication</b></button>
+        <button class="nav-item" data-page="history"><span>◷</span><b data-i18n="history">Versions & restauration</b></button>
+        <div class="side-label lower" data-i18n="configuration">CONFIGURATION</div>
+        <button class="nav-item" data-page="settings"><span>⚙</span><b data-i18n="settings">Paramètres & sécurité</b></button>
+      </nav>
+      <div class="side-bottom"><div class="admin-avatar">G</div><div class="admin-meta"><strong>Gabio</strong><small>Administrateur</small></div><button id="sign-out" class="icon-button" title="Déconnexion">↪</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button id="menu-toggle" class="icon-button mobile-only">☰</button><div><p class="eyebrow" id="top-eyebrow">FATIH BUSINESS / ADMIN</p><h2 id="page-title">Vue d'ensemble</h2></div><div class="top-actions"><span class="connection" id="connection-state"><i></i><span data-i18n="notConnected">Non connecté</span></span><button id="lang-toggle" class="language">FR <span>⌄</span></button></div></header>
+      <section id="page-content" class="content"></section>
+      <footer>FATIH BUSINESS <span>•</span> Administration privée <span class="footer-note">Prototype technique — publication désactivée tant que la configuration n'est pas terminée.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body></html>
